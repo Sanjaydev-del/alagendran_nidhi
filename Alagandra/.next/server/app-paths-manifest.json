@@ -1,0 +1,8 @@
+{
+  "/page": "app/page.js",
+  "/api/admin/metrics/route": "app/api/admin/metrics/route.js",
+  "/api/admin/users/route": "app/api/admin/users/route.js",
+  "/login/page": "app/login/page.js",
+  "/api/auth/[...nextauth]/route": "app/api/auth/[...nextauth]/route.js",
+  "/dashboard/page": "app/dashboard/page.js"
+}

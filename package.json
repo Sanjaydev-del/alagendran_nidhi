@@ -1,0 +1,25 @@
+{
+  "name": "alagandra-root",
+  "version": "1.0.0",
+  "description": "Alagandra Gold - Jewel Loan Management System",
+  "scripts": {
+    "start": "npm run start --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "build": "npm run build --prefix frontend && shx mkdir -p public && shx cp -r \"frontend/dist/*\" public/",
+    "postinstall": "npm install --prefix backend && npm install --prefix frontend"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.0",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "shx": "^0.4.0"
+  }
+}

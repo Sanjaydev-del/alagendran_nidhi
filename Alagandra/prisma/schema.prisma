@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Branch {
+  id          String      @id @default(uuid())
+  branch_name String      @unique
+  users       User[]
+  customers   Customer[]
+  jewelLoans  JewelLoan[]
+}
+
+model User {
+  id           String  @id @default(uuid())
+  user_id      String  @unique // Used for login
+  name         String
+  email        String  @unique
+  password     String  
+  role         String  @default("USER") // SUPER_ADMIN, ADMIN, USER
+  branch_id    String?
+  branch       Branch? @relation(fields: [branch_id], references: [id])
+}
+
+model Customer {
+  id         String      @id @default(uuid())
+  name       String
+  address    String?
+  photo      String?     
+  branch_id  String
+  branch     Branch      @relation(fields: [branch_id], references: [id])
+  jewelLoans JewelLoan[]
+}
+
+model JewelLoan {
+  id                   String   @id @default(uuid())
+  loan_number          String   @unique
+  scheme_type          String?  
+  group_id             String?
+  
+  // Totals Cache
+  total_weight_in_grams Float    
+  total_loan_amount      Float    
+  interest_rate          Float    
+  penal_rate             Float?
+  loan_limit_per_gram    Float?
+
+  status               String   @default("ACTIVE") 
+  
+  customer_id          String
+  customer             Customer @relation(fields: [customer_id], references: [id], onDelete: Cascade)
+  branch_id            String
+  branch               Branch   @relation(fields: [branch_id], references: [id])
+  items                JewelItem[]
+  
+  created_at           DateTime @default(now())
+  updated_at           DateTime @updatedAt
+}
+
+model JewelItem {
+  id            String    @id @default(uuid())
+  description   String
+  no_of_items   Int
+  gross_weight  Float
+  deduction     Float
+  net_weight    Float
+  carat_amount  Float?
+  
+  loan_id       String
+  loan          JewelLoan @relation(fields: [loan_id], references: [id], onDelete: Cascade)
+}
